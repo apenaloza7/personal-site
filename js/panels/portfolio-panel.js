@@ -47,16 +47,11 @@ export async function renderPortfolio() {
 
 	const job = entries[0].fields
 	const roles = (job.roles || []).slice().reverse()
-	const promotionCount = roles.length - 1
-	const promotionNote = promotionCount > 0
-		? `<span class="work-promotion">${promotionCount}× promoted</span>`
-		: ''
 
 	container.innerHTML = `
 		<div class="work-company-row">
 			<span class="work-company">${job.companyName || ''}</span>
 			<span class="work-tenure">${job.employmentDateRange || ''}</span>
-			${promotionNote}
 		</div>
 		<div class="role-pills">${buildRolePills(roles)}</div>
 	`
