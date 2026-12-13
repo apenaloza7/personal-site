@@ -952,14 +952,37 @@ a.list-row:focus-visible .list-row-arrow {
         grid-template-columns: 1fr;
     }
 
-    .hero-art,
-    .hero-field,
-    .reading-art {
-        display: none;
+    .hero {
+        gap: 8px;
+    }
+
+    /* donut sits under the hero copy; vertical swipes still scroll the page */
+    .hero-art {
+        height: 220px;
+        touch-action: pan-y;
+    }
+
+    .hero-art .ascii-layer {
+        font-size: 9px;
+        line-height: 10px;
+    }
+
+    .hero-field {
+        -webkit-mask-image: radial-gradient(ellipse at 50% 70%, #000 25%, transparent 75%);
+        mask-image: radial-gradient(ellipse at 50% 70%, #000 25%, transparent 75%);
     }
 
     .reading-layout {
         grid-template-columns: 1fr;
+    }
+
+    /* bookshelf drops under the list; tap a spine to see its title */
+    .reading-art {
+        margin-top: 24px;
+    }
+
+    .reading-art:empty {
+        display: none;
     }
 }
 

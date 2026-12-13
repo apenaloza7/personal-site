@@ -138,6 +138,8 @@ export function mountAscii(container, layerClasses, scene) {
 	}
 
 	window.addEventListener('pointermove', onPointerMove)
+	// a touch tap fires no pointermove, so taps must place the pointer too
+	window.addEventListener('pointerdown', onPointerMove)
 	document.documentElement.addEventListener('pointerleave', onPointerLeave)
 
 	resize()
@@ -153,6 +155,7 @@ export function mountAscii(container, layerClasses, scene) {
 			loop.destroy()
 			ro.disconnect()
 			window.removeEventListener('pointermove', onPointerMove)
+			window.removeEventListener('pointerdown', onPointerMove)
 			document.documentElement.removeEventListener('pointerleave', onPointerLeave)
 			pres.forEach((p) => p.remove())
 		},
