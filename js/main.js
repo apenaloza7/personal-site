@@ -11,6 +11,9 @@ import { initializeMarquee } from './features/marquee.js'
 import { initializeCodeInput } from './features/code-input.js'
 import { initializeHeroDonut } from './features/ascii/hero-donut.js'
 import { initializeContactPlasma } from './features/ascii/contact-plasma.js'
+import { initializeHeroField } from './features/ascii/hero-field.js'
+import { initializeTheme } from './features/theme.js'
+import { initializeScramble } from './features/scramble.js'
 
 /**
  * Loads all content sections in parallel
@@ -36,8 +39,11 @@ function initializeApp() {
 	}
 
 	try {
+		initializeTheme()
 		initializeMarquee()
 		initializeCodeInput()
+		initializeScramble()
+		initializeHeroField()
 		initializeHeroDonut()
 		initializeContactPlasma()
 	} catch (error) {

@@ -58,6 +58,7 @@ async function renderMoreWriting(excludeId) {
 		<a href="blog.html?id=${item.sys.id}" class="list-row">
 			<span class="list-row-title">${item.fields.title || 'Untitled Post'}</span>
 			<span class="list-row-meta">${formatPostDate(item.fields.publishDate)}</span>
+			<span class="list-row-arrow" aria-hidden="true">→</span>
 		</a>
 	`).join('')
 

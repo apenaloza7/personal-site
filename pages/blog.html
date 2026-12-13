@@ -2,6 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8" />
+    <script>
+      /* set theme before first paint (see js/features/theme.js) */
+      (function () {
+        var t;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        else if (t !== 'light') t = 'dark';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="A blog post from the personal website of Alejandro Penaloza">
     <title>Blog Post | Alejandro Penaloza</title>
@@ -21,11 +31,9 @@
             <a href="../#writing" class="nav-link nav-link--active">writing</a>
             <a href="../#reading" class="nav-link">reading</a>
             <a href="../#contact" class="nav-link">contact</a>
-            <button type="button" id="code-toggle-btn" class="code-trigger" aria-label="Open command input" title="try a command">&gt;<span class="code-cursor">_</span></button>
+            <button type="button" id="theme-toggle-btn" class="theme-trigger" aria-label="Toggle dark mode" title="toggle theme">◐</button>
+            <button type="button" id="code-toggle-btn" class="code-trigger" aria-label="Open terminal" title="open terminal (/)">&gt;<span class="code-cursor">_</span></button>
         </nav>
-        <div class="code-input-container" id="code-input-container">
-            <input type="text" id="code-input" class="code-input" placeholder="enter code…" autocomplete="off" aria-label="Command input">
-        </div>
     </header>
 
     <main class="site-main">
@@ -60,7 +68,13 @@
     <script type="module" src="../js/blog.js"></script>
     <script type="module">
         import { initializeCodeInput } from '../js/features/code-input.js';
-        document.addEventListener('DOMContentLoaded', initializeCodeInput);
+        import { initializeTheme } from '../js/features/theme.js';
+        import { initializeScramble } from '../js/features/scramble.js';
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeTheme();
+            initializeCodeInput();
+            initializeScramble();
+        });
     </script>
 </body>
 </html>

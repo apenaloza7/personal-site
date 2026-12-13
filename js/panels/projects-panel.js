@@ -5,6 +5,7 @@
 import { getContentfulEntries } from '../utils/contentful-utils.js'
 import { setLoadingState, setErrorState } from '../utils/ui-utils.js'
 import { createElement } from '../utils/dom-utils.js'
+import { attachAsciiPreview } from '../features/ascii/row-preview.js'
 
 /**
  * @param {Object} project
@@ -14,6 +15,7 @@ const createProjectRow = (project) => {
 	const fields = project.fields
 	const link = createElement('a', 'list-row')
 	link.href = fields.url || '#'
+	link.dataset.name = fields.name || 'untitled'
 
 	if (fields.url) {
 		link.target = '_blank'
@@ -31,6 +33,7 @@ const createProjectRow = (project) => {
 		<span class="list-row-title">${fields.name || 'Untitled Project'}</span>
 		${blurbHtml}
 		${tagHtml}
+		<span class="list-row-arrow" aria-hidden="true">${fields.url ? '↗' : '→'}</span>
 	`
 
 	const li = createElement('li')
@@ -62,4 +65,5 @@ export async function renderProjects() {
 
 	container.innerHTML = ''
 	container.appendChild(list)
+	attachAsciiPreview(list, (row) => row.dataset.name)
 }

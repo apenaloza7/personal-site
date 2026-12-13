@@ -8,6 +8,18 @@ const AUTO_X = 0.45
 const AUTO_Y = 0.8
 const MAX_SPIN = 8
 
+let spinImpulse = null
+
+/**
+ * Flings the hero donut. Returns false when there is no donut on the page.
+ * @returns {boolean}
+ */
+export function spinDonut() {
+	if (!spinImpulse) return false
+	spinImpulse()
+	return true
+}
+
 /**
  * @function initializeHeroDonut
  */
@@ -21,6 +33,11 @@ export function initializeHeroDonut() {
 	let vx = AUTO_X
 	let vy = AUTO_Y
 	let dragging = false
+
+	spinImpulse = () => {
+		vx = (Math.random() - 0.5) * 12
+		vy = 30
+	}
 
 	const surface = mountAscii(art, ['', 'mid', 'accent'], {
 		frame(t, dt, g) {

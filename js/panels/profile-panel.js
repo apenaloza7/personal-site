@@ -4,6 +4,7 @@
 
 import { getContentfulEntries } from '../utils/contentful-utils.js'
 import { setLoadingState, setErrorState } from '../utils/ui-utils.js'
+import { scramble } from '../features/scramble.js'
 
 /**
  * Renders the hero section from Contentful profile data
@@ -30,4 +31,6 @@ export async function renderProfile() {
 		<p class="hero-bio">${profile.description || ''}</p>
 		<div class="hero-status">${location.toLowerCase()}</div>
 	`
+
+	scramble(container.querySelector('.hero-name'), { duration: 1100 })
 }

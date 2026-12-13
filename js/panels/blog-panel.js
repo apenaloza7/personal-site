@@ -30,6 +30,7 @@ const createBlogRow = (item) => {
 	link.innerHTML = `
 		<span class="list-row-title">${item.fields.title || 'Untitled Post'}</span>
 		<span class="list-row-meta">${formatPostDate(item.fields.publishDate)}</span>
+		<span class="list-row-arrow" aria-hidden="true">→</span>
 	`
 
 	const li = createElement('li')
