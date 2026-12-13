@@ -77,4 +77,4 @@ Every push to `main` runs `.github/workflows/deploy.yml`. It swaps the Contentfu
 
 ## Archive
 
-The previous terminal-themed site (including the ASCII resume "simple view") lives in [`archive/`](archive/). It is not deployed as a linked page. `terminal-noir.css` at the root is left over from it and no current page uses it.
+The previous terminal-themed site (including the ASCII resume "simple view") lives in [`archive/`](archive/). It is not deployed as a linked page.
