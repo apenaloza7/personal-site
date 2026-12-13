@@ -286,12 +286,6 @@ a:hover {
     letter-spacing: 0.04em;
 }
 
-.work-promotion {
-    font-size: 11px;
-    color: var(--accent);
-    letter-spacing: 0.04em;
-}
-
 .role-pills {
     display: flex;
     flex-wrap: wrap;
