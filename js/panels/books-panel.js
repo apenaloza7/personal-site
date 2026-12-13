@@ -5,6 +5,7 @@
 import { getContentfulEntries } from '../utils/contentful-utils.js'
 import { setLoadingState, setErrorState } from '../utils/ui-utils.js'
 import { createElement } from '../utils/dom-utils.js'
+import { initializeBookshelf } from '../features/ascii/bookshelf.js'
 
 /**
  * @param {string} status
@@ -60,6 +61,7 @@ export async function renderBooks() {
 
 	container.innerHTML = ''
 	container.appendChild(grid)
+	initializeBookshelf(entries.map((item) => item.fields))
 }
 
 /**

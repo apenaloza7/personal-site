@@ -6,22 +6,24 @@ import { getContentfulEntries } from '../utils/contentful-utils.js'
 import { setLoadingState, setErrorState } from '../utils/ui-utils.js'
 
 /**
- * @param {Array} roles
+ * Roles as a git-log style timeline, oldest first, current role last.
+ * @param {Array} roles - newest first
  * @returns {string}
  */
-function buildRolePills(roles = []) {
+function buildRoleTimeline(roles = []) {
 	return roles
 		.filter((role) => role?.fields)
 		.map((role, index) => {
 			const isCurrent = index === 0
-			const pillClass = isCurrent ? 'role-pill role-pill--current' : 'role-pill'
 			return `
-				<span class="${pillClass}">
-					<span class="role-pill-title">${role.fields.jobTitle || ''}</span>
-					<span class="role-pill-range">${role.fields.dateRange || ''}</span>
-				</span>
+				<li class="role-node${isCurrent ? ' role-node--current' : ''}">
+					<span class="role-node-mark" aria-hidden="true">${isCurrent ? '◉' : '●'}</span>
+					<span class="role-node-title">${role.fields.jobTitle || ''}</span>
+					<span class="role-node-range">${role.fields.dateRange || ''}</span>
+				</li>
 			`
 		})
+		.reverse()
 		.join('')
 }
 
@@ -53,6 +55,6 @@ export async function renderPortfolio() {
 			<span class="work-company">${job.companyName || ''}</span>
 			<span class="work-tenure">${job.employmentDateRange || ''}</span>
 		</div>
-		<div class="role-pills">${buildRolePills(roles)}</div>
+		<ol class="role-timeline" aria-label="Roles, oldest to current">${buildRoleTimeline(roles)}</ol>
 	`
 }
