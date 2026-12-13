@@ -2,6 +2,8 @@
  * Command-input easter egg — triggered from header >_
  */
 
+import { playMatrix } from './ascii/matrix-rain.js'
+
 const SIX_SEVEN_CSS = `
 .six-seven-overlay {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -101,6 +103,8 @@ export function initializeCodeInput() {
 
 			if (code === '67') {
 				triggerHandAnimation()
+			} else if (code.toLowerCase() === 'matrix') {
+				playMatrix()
 			}
 
 			input.value = ''

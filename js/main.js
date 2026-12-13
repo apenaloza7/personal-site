@@ -9,6 +9,8 @@ import { renderBooks } from './panels/books-panel.js'
 import { renderBlogPosts } from './panels/blog-panel.js'
 import { initializeMarquee } from './features/marquee.js'
 import { initializeCodeInput } from './features/code-input.js'
+import { initializeHeroDonut } from './features/ascii/hero-donut.js'
+import { initializeContactPlasma } from './features/ascii/contact-plasma.js'
 
 /**
  * Loads all content sections in parallel
@@ -36,6 +38,8 @@ function initializeApp() {
 	try {
 		initializeMarquee()
 		initializeCodeInput()
+		initializeHeroDonut()
+		initializeContactPlasma()
 	} catch (error) {
 		console.error('Error initializing interactive features:', error)
 	}
